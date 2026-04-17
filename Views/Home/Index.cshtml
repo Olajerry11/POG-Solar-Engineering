@@ -1,0 +1,78 @@
+﻿@model List<POG_Solar_ERP.Models.Appliance>
+
+@{
+    ViewData["Title"] = "Load Calculator";
+}
+
+<div style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif;">
+    <form method="post" action="/Home/AddAppliance" style="background-color: #1A1A1A; border: 1px solid #D4AF37; border-radius: 12px; padding: 30px; width: 100%; max-width: 450px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);">
+        
+        <h4 style="color: #ffffff; text-align: center; margin-bottom: 25px;">Appliance Calculator</h4>
+
+        <div style="margin-bottom: 15px;">
+            <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Appliance Name</label>
+            <input type="text" name="Name" required placeholder="e.g. Ceiling Fan" style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Watts</label>
+                <input type="number" name="Watts" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Qty</label>
+                <input type="number" name="Quantity" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Hours/Day</label>
+                <input type="number" name="HoursPerDay" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+        </div>
+
+        <button type="submit" style="width: 100%; padding: 15px; border: none; border-radius: 8px; background: linear-gradient(to right, #FF7A00, #CC4400); color: white; font-weight: bold; font-size: 16px; cursor: pointer;">
+            Add to Load
+        </button>
+
+    </form>
+</div>
+
+<div style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif; padding-bottom: 50px;">
+    <div style="width: 100%; max-width: 600px; background-color: #1A1A1A; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
+        
+        <h4 style="color: #ffffff; text-align: left; margin-top: 0; border-bottom: 1px solid #D4AF37; padding-bottom: 10px;">Current Load</h4>
+        
+        <table style="width: 100%; text-align: left; color: #E0E0E0; border-collapse: collapse; margin-top: 15px;">
+            <thead>
+                <tr style="border-bottom: 1px solid #333; color: #A0A0A0; font-size: 14px;">
+                    <th style="padding: 10px 5px;">Appliance</th>
+                    <th style="padding: 10px 5px;">Watts</th>
+                    <th style="padding: 10px 5px;">Qty</th>
+                    <th style="padding: 10px 5px;">Hrs/Day</th>
+                    <th style="padding: 10px 5px; text-align: right;">Daily Energy</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr style="border-bottom: 1px solid #222; font-size: 15px;">
+                            <td style="padding: 12px 5px;">@item.Name</td>
+                            <td style="padding: 12px 5px;">@item.Watts W</td>
+                            <td style="padding: 12px 5px;">@item.Quantity</td>
+                            <td style="padding: 12px 5px;">@item.HoursPerDay</td>
+                            <td style="padding: 12px 5px; color: #D4AF37; font-weight: bold; text-align: right;">@item.TotalDailyEnergy Wh</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="padding: 20px; text-align: center; color: #666;">No appliances added yet.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
