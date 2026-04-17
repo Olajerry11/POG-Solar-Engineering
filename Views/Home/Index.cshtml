@@ -4,7 +4,45 @@
     ViewData["Title"] = "Load Calculator";
 }
 
-<div style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif;">
+<style>
+    /* Hidden on screen, only shows up on the PDF */
+    .print-header { display: none; }
+    
+    /* Notice the double @@ to fix the Razor error! */
+    @@media print {
+        /* Force white background and black text for ink saving */
+        body { background-color: white !important; color: black !important; }
+        * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        
+        /* Hide the form, action buttons, and the export button itself */
+        .no-print, .action-col, form { display: none !important; }
+        
+        /* Show the official Company Header */
+        .print-header { display: block !important; text-align: center; margin-bottom: 30px; font-family: sans-serif; }
+        
+        /* Clean up the table for paper */
+        table { width: 100% !important; border-collapse: collapse !important; margin-bottom: 30px !important; color: black !important; }
+        th, td { border: 1px solid #ccc !important; padding: 12px !important; color: black !important; }
+        th { background-color: #f2f2f2 !important; }
+        
+        /* Clean up the Totals box for paper */
+        .totals-box { background-color: #f9f9f9 !important; border: 2px solid #000 !important; padding: 20px !important; border-left: none !important; box-shadow: none !important; }
+        .totals-box h5, .totals-box span, .totals-box strong { color: black !important; }
+        
+        /* This hides the input box borders on the PDF so it looks like plain text */
+        .price-input { border: none !important; background: transparent !important; color: black !important; outline: none; padding: 0 !important; }
+
+        .main-container { box-shadow: none !important; background-color: transparent !important; }
+    }
+</style>
+
+<div class="print-header">
+    <h1 style="border-bottom: 2px solid #FF7A00; padding-bottom: 10px; margin-bottom: 5px;">POG Solar Engineering</h1>
+    <h3 style="margin-top: 0; color: #555;">Official System Load Estimate</h3>
+    <p style="color: #777;">Generated on: @DateTime.Now.ToString("MMMM dd, yyyy")</p>
+</div>
+
+<div class="no-print" style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif;">
     <form method="post" action="/Home/AddAppliance" style="background-color: #1A1A1A; border: 1px solid #D4AF37; border-radius: 12px; padding: 30px; width: 100%; max-width: 450px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);">
         
         <h4 style="color: #ffffff; text-align: center; margin-bottom: 25px;">Appliance Calculator</h4>
@@ -37,7 +75,7 @@
 </div>
 
 <div style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif; padding-bottom: 50px;">
-    <div style="width: 100%; max-width: 600px; background-color: #1A1A1A; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
+    <div class="main-container" style="width: 100%; max-width: 600px; background-color: #1A1A1A; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
         
         <h4 style="color: #ffffff; text-align: left; margin-top: 0; border-bottom: 1px solid #D4AF37; padding-bottom: 10px;">Current Load</h4>
         
@@ -49,6 +87,7 @@
                     <th style="padding: 10px 5px;">Qty</th>
                     <th style="padding: 10px 5px;">Hrs/Day</th>
                     <th style="padding: 10px 5px; text-align: right;">Daily Energy</th>
+                    <th class="action-col" style="padding: 10px 5px; width: 60px;"></th> 
                 </tr>
             </thead>
             <tbody>
@@ -62,17 +101,57 @@
                             <td style="padding: 12px 5px;">@item.Quantity</td>
                             <td style="padding: 12px 5px;">@item.HoursPerDay</td>
                             <td style="padding: 12px 5px; color: #D4AF37; font-weight: bold; text-align: right;">@item.TotalDailyEnergy Wh</td>
+                            <td class="action-col" style="padding: 12px 5px; text-align: right; display: flex; gap: 15px; justify-content: flex-end;">
+                                <a href="/Home/Edit/@item.Id" style="color: #4CAF50; text-decoration: none; font-size: 16px; cursor: pointer;" title="Edit this item">✏️</a>
+                                <form method="post" action="/Home/DeleteAppliance" style="margin: 0;">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <button type="submit" style="background: transparent; border: none; color: #FF4444; font-size: 16px; cursor: pointer; padding: 0;" title="Delete this item">✖</button>
+                                </form>
+                            </td>
                         </tr>
                     }
                 }
                 else
                 {
                     <tr>
-                        <td colspan="5" style="padding: 20px; text-align: center; color: #666;">No appliances added yet.</td>
+                        <td colspan="6" style="padding: 20px; text-align: center; color: #666;">No appliances added yet.</td>
                     </tr>
                 }
             </tbody>
         </table>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="totals-box" style="margin-top: 30px; padding: 25px; background-color: #222222; border-left: 5px solid #FF7A00; border-radius: 8px;">
+                <h5 style="color: #FF7A00; margin-top: 0; margin-bottom: 15px; font-size: 18px;">Total System Requirements</h5>
+                
+                <div style="display: flex; justify-content: space-between;">
+                    <div>
+                        <span style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Minimum Inverter Size</span>
+                        <strong style="color: #FFF; font-size: 26px;">@Model.Sum(a => a.Watts * a.Quantity) W</strong>
+                    </div>
+                    
+                    <div style="text-align: right;">
+                        <span style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Required Battery Capacity</span>
+                        <strong style="color: #FFF; font-size: 26px;">@Model.Sum(a => a.TotalDailyEnergy) Wh</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #444;">
+                    <span style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Estimated Hardware Cost</span>
+                    <div style="display: flex; align-items: center;">
+                        <strong style="color: #D4AF37; font-size: 22px; margin-right: 5px;">₦</strong>
+                        <input type="text" class="price-input" placeholder="Enter today's final quote..." style="background: #121212; border: 1px dashed #D4AF37; color: #D4AF37; padding: 8px 12px; border-radius: 4px; font-size: 20px; font-weight: bold; width: 100%; max-width: 300px;" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print" style="margin-top: 25px; text-align: center;">
+                <button onclick="window.print()" style="padding: 12px 30px; border: none; border-radius: 8px; background: #E0E0E0; color: #111; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.3s;">
+                    🖨️ Export Quote to PDF
+                </button>
+            </div>
+        }
 
     </div>
 </div>

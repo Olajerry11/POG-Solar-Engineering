@@ -1,0 +1,40 @@
+﻿@model POG_Solar_ERP.Models.Appliance
+
+@{
+    ViewData["Title"] = "Edit Appliance";
+}
+
+<div style="display: flex; justify-content: center; margin-top: 40px; font-family: sans-serif;">
+    <form method="post" action="/Home/Edit" style="background-color: #1A1A1A; border: 1px solid #4CAF50; border-radius: 12px; padding: 30px; width: 100%; max-width: 450px; box-shadow: 0 8px 20px rgba(0,0,0,0.6);">
+        
+        <h4 style="color: #ffffff; text-align: center; margin-bottom: 25px;">Editing: <span style="color: #4CAF50;">@Model.Name</span></h4>
+
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="Name" value="@Model.Name" />
+
+        <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Watts</label>
+                <input type="number" name="Watts" value="@Model.Watts" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Qty</label>
+                <input type="number" name="Quantity" value="@Model.Quantity" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+            <div style="flex: 1;">
+                <label style="color: #A0A0A0; font-size: 14px; display: block; margin-bottom: 5px;">Hours/Day</label>
+                <input type="number" name="HoursPerDay" value="@Model.HoursPerDay" required style="width: 100%; padding: 10px; background-color: #121212; border: 1px solid #333; border-radius: 6px; color: #fff;" />
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" style="flex: 1; padding: 15px; border: none; border-radius: 8px; background: linear-gradient(to right, #4CAF50, #2E7D32); color: white; font-weight: bold; font-size: 16px; cursor: pointer;">
+                Save Changes
+            </button>
+            <a href="/Home/Index" style="flex: 1; padding: 15px; border: 1px solid #555; border-radius: 8px; background: #222; color: #ccc; font-weight: bold; font-size: 16px; cursor: pointer; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>

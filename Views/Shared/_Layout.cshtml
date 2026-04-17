@@ -3,26 +3,60 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - POG_Solar_ERP</title>
+    <title>@ViewData["Title"] - POG Solar Engineering</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/POG_Solar_ERP.styles.css" asp-append-version="true" />
+    
+    <style>
+            body {
+                background-color: #121212;
+                color: #ffffff;
+            }
+        
+            /* The Top Navigation Bar */
+            .navbar {
+                background-color: #1A1A1A !important;
+                border-bottom: 1px solid #D4AF37 !important;
+            }
+        
+            /* The Top Left Brand Name */
+            .navbar-brand {
+                color: #D4AF37 !important;
+                font-weight: bold;
+                font-size: 22px;
+                letter-spacing: 1px;
+            }
+
+            /* Hide the navbar when printing the PDF - FIXED RAZOR SYNTAX */
+            @@media print {
+                header, footer {
+                    display: none !important;
+                }
+            }
+    </style>
 </head>
-<body style="background-color: #121212; color: #E0E0E0;">
-    <header style="background-color: #1E1E1E; border-bottom: 2px solid #D4AF37; height: 80px; display: flex; align-items: center; padding: 0 20px;">
-        <h3 style="color: #ffffff; font-weight: bold; margin: 0;">POG Solar ERP</h3>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">POG Solar Engineering</a>
+            </div>
+        </nav>
     </header>
+    
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - POG_Solar_ERP - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="border-top footer text-muted" style="border-top: 1px solid #333 !important; background-color: #1A1A1A;">
+        <div class="container" style="text-align: center; color: #777;">
+            &copy; 2026 - POG Solar Engineering
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
